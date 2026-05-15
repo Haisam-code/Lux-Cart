@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#081120">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Lux Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="shop-page">
+
+<header class="site-header glass">
+<div class="header-inner">
+<a href="index.html" class="brand" aria-label="Lux Cart home">
+<span class="brand-mark glass">LC</span>
+<span class="brand-name">Lux Cart</span>
+</a>
+
+<form class="search-bar glass" role="search" onsubmit="handleSearchSubmit(event)">
+<input type="search" id="searchInput" placeholder="Search products..." autocomplete="off" enterkeyhint="search">
+<button type="submit" class="search-icon-btn" aria-label="Search products">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+</button>
+</form>
+
+<div class="header-end desktop-only">
+<button type="button" class="header-icon-btn header-icon-btn--compact" id="categoryToggleDesktop" aria-label="Browse categories" title="Categories">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+</button>
+<button type="button" class="header-icon-btn header-icon-btn--compact" id="settingsToggleDesktop" aria-label="Settings" title="Settings">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+</button>
+<button type="button" class="header-icon-btn header-icon-btn--compact" id="chatToggleDesktop" aria-label="Chat assistant" title="Chat">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h10v2H7V9zm0-3h10v2H7V6zm0 6h7v2H7v-2z"/></svg>
+</button>
+<button type="button" class="header-icon-btn header-icon-btn--compact header-cart-btn" id="cartToggleDesktop" aria-label="Open cart" title="Cart">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+<span class="cart-badge" id="cartCountDesktop">0</span>
+</button>
+</div>
+</div>
+</header>
+
+<nav class="bottom-nav glass mobile-only" aria-label="Mobile navigation">
+<button type="button" class="bottom-nav-item" id="cartToggleMobile" aria-label="Cart">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+<span class="bottom-nav-label">Cart</span>
+<span class="bottom-badge" id="cartCountMobile">0</span>
+</button>
+<button type="button" class="bottom-nav-item" id="categoryToggleMobile" aria-label="Categories">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+<span class="bottom-nav-label">Categories</span>
+</button>
+<button type="button" class="bottom-nav-item" id="chatToggleMobile" aria-label="Chat assistant">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h10v2H7V9zm0-3h10v2H7V6zm0 6h7v2H7v-2z"/></svg>
+<span class="bottom-nav-label">Chat</span>
+</button>
+<button type="button" class="bottom-nav-item" id="settingsToggleMobile" aria-label="Settings">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+<span class="bottom-nav-label">Settings</span>
+</button>
+</nav>
+
+<select id="categoryFilter" class="visually-hidden" aria-hidden="true" tabindex="-1"></select>
+
+<div class="modal category-modal" id="categoryModal" onclick="closeCategoryModal()">
+<div class="category-panel glass category-sidebar" onclick="event.stopPropagation()">
+<div class="panel-header">
+<h2>Browse Categories</h2>
+<button type="button" class="icon-btn" onclick="closeCategoryModal()" aria-label="Close">✕</button>
+</div>
+<div id="categoryPanelList" class="category-chips"></div>
+</div>
+</div>
+
+<div class="modal" id="settingsModal" onclick="toggleSettings(false)">
+<div class="settings-box glass" onclick="event.stopPropagation()">
+<h2>Settings</h2>
+<div class="setting-group">
+<label>Language</label>
+<select id="languageSelect">
+<option value="en">English</option>
+<option value="bn">বাংলা</option>
+</select>
+</div>
+<div class="setting-group">
+<label>Theme</label>
+<select id="themeSelect">
+<option value="dark">Dark</option>
+<option value="light">Light</option>
+</select>
+</div>
+<button type="button" class="btn-secondary" onclick="toggleSettings(false)">Close</button>
+</div>
+</div>
+
+<div class="modal" id="chatModal" onclick="toggleChat(false)">
+<div class="chat-panel glass" onclick="event.stopPropagation()">
+<div class="panel-header">
+<h2>Gemini AI Assistant</h2>
+<span class="gemini-badge">Powered by Gemini</span>
+<button type="button" class="icon-btn" onclick="toggleChat(false)" aria-label="Close">✕</button>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="chat-bubble assistant">Hi! I'm your Lux Cart Gemini assistant. Ask about products, delivery (Dhaka 80 TK / others 150 TK), categories, or your cart.</div>
+</div>
+<form class="chat-input-row" onsubmit="sendChatMessage(event)">
+<input type="text" id="chatInput" placeholder="Ask about products, delivery..." autocomplete="off">
+<button type="submit" class="btn-primary chat-send-btn" aria-label="Send message">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+</button>
+</form>
+</div>
+</div>
+
+<div class="cart-drawer" id="cartDrawer">
+<div class="cart-drawer-backdrop" onclick="toggleCartDrawer(false)"></div>
+<div class="cart-drawer-panel glass">
+<div class="cart-drawer-header">
+<h2>Your Cart</h2>
+<button type="button" class="icon-btn" onclick="toggleCartDrawer(false)" aria-label="Close">✕</button>
+</div>
+<div id="cartDrawerItems" class="cart-drawer-items"></div>
+<div class="cart-drawer-footer">
+<p id="cartDrawerTotal" class="cart-total-line">Subtotal: 0 TK</p>
+<button type="button" class="btn-primary" onclick="goToCheckout()">Go to Checkout</button>
+</div>
+</div>
+</div>
+
+<div class="modal" id="reviewModal">
+<div class="settings-box glass review-modal">
+<h2 id="reviewModalTitle">Write a Review</h2>
+<input type="hidden" id="reviewType">
+<input type="hidden" id="reviewProductId">
+<input type="hidden" id="reviewSeller">
+<div class="setting-group">
+<label>Your Name</label>
+<input type="text" id="reviewAuthor" placeholder="Your name">
+</div>
+<div class="setting-group">
+<label>Rating</label>
+<div class="star-rating interactive" id="reviewStarPicker"></div>
+<input type="hidden" id="reviewRating" value="5">
+</div>
+<div class="setting-group">
+<label>Review</label>
+<textarea id="reviewText" placeholder="Share your experience..." rows="4"></textarea>
+</div>
+<button type="button" class="btn-primary" onclick="submitReview()">Submit Review</button>
+<button type="button" class="btn-secondary" onclick="closeReviewModal()">Cancel</button>
+</div>
+</div>
+
+<section class="hero glass">
+<h1>Premium Glass Shopping</h1>
+<p>Modern Frosted Glass E-Commerce</p>
+<div class="shop-rating glass-inline" id="shopRatingBlock"></div>
+<button type="button" class="btn-link-inline" onclick="openShopReview()">Rate Lux Cart</button>
+</section>
+
+<section class="product-grid" id="productGrid"></section>
+
+<div class="modal product-detail-modal" id="productDetailModal" aria-hidden="true" onclick="closeProductDetail()">
+<div class="product-detail-panel glass" onclick="event.stopPropagation()">
+<button type="button" class="detail-close icon-btn" onclick="closeProductDetail()" aria-label="Close">✕</button>
+<div class="detail-scroll">
+<div class="detail-layout">
+<section class="detail-gallery">
+<div class="gallery-main glass">
+<button type="button" class="gallery-nav" id="galleryPrev" onclick="shiftGallery(-1)" aria-label="Previous image">‹</button>
+<img id="detailMainImage" src="" alt="">
+<button type="button" class="gallery-nav" id="galleryNext" onclick="shiftGallery(1)" aria-label="Next image">›</button>
+</div>
+<div id="detailThumbnails" class="gallery-thumbs"></div>
+</section>
+<section class="detail-info">
+<span id="detailCategory" class="category-tag"></span>
+<h2 id="detailName"></h2>
+<div id="detailRatingSummary" class="star-rating"></div>
+<p id="detailPrice" class="price-line"></p>
+<p id="detailSeller" class="seller-line"></p>
+<div class="detail-description glass">
+<h3>Description</h3>
+<p id="detailDescription"></p>
+</div>
+<div class="detail-reviews glass">
+<h3>Customer Reviews</h3>
+<div id="detailReviewsList" class="reviews-list"></div>
+<div class="detail-review-form">
+<h4>Write a Review</h4>
+<input type="text" id="detailReviewAuthor" placeholder="Your name">
+<div class="star-rating interactive" id="detailReviewStars"></div>
+<input type="hidden" id="detailReviewRating" value="5">
+<textarea id="detailReviewText" rows="3" placeholder="Share your experience..."></textarea>
+<button type="button" class="btn-secondary" onclick="submitDetailReview()">Submit Review</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<footer class="detail-footer glass">
+<button type="button" class="btn-secondary" id="detailAddCartBtn" onclick="addToCartFromDetail()">Add to Cart</button>
+<button type="button" class="btn-primary" id="detailBuyNowBtn" onclick="buyNowFromDetail()">Buy Now</button>
+</footer>
+</div>
+</div>
+
+<script src="lux-storage.js"></script>
+<script src="lux-config.js"></script>
+<script src="lux-gemini.js"></script>
+<script src="app.js"></script>
+<script src="lux-chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Dashboard | Lux Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="checkout glass seller-panel">
+
+<h2>Seller Dashboard</h2>
+
+<div class="admin-block glass">
+<h3>Your Profile</h3>
+<input type="text" id="sellerName" placeholder="Seller Name">
+</div>
+
+<div class="admin-block glass">
+<h3>Upload Product</h3>
+<input type="text" id="sellerProduct" placeholder="Product Name">
+<input type="number" id="sellerPrice" placeholder="Price (TK)">
+<input type="text" id="sellerImage" placeholder="Primary image URL">
+<textarea id="sellerImages" rows="3" placeholder="Extra image URLs (up to 5 total, one per line)"></textarea>
+<textarea id="sellerDescription" rows="4" placeholder="Detailed product description"></textarea>
+<select id="sellerCategory"></select>
+<input type="number" id="sellerDiscount" min="0" max="99" placeholder="Product discount % (0-99)">
+<button type="button" class="btn-primary" onclick="uploadProduct()">Upload Product</button>
+</div>
+
+<div class="admin-block glass">
+<h3>Your Products & Discounts</h3>
+<div id="sellerProducts"></div>
+</div>
+
+<div class="admin-block glass">
+<h3>Revenue</h3>
+<h1 id="sellerRevenue">0 TK</h1>
+<div id="sellerOrders"></div>
+</div>
+
+<div class="admin-block glass">
+<h3>Product Reviews</h3>
+<div id="sellerReviews"></div>
+<button type="button" class="btn-link-inline" onclick="openSellerShopReview()">Rate Lux Cart as Seller</button>
+</div>
+
+</section>
+
+<div class="modal" id="sellerReviewModal">
+<div class="settings-box glass review-modal">
+<h2>Rate Lux Cart</h2>
+<div class="setting-group">
+<label>Your Name</label>
+<input type="text" id="sellerReviewAuthor" placeholder="Your name">
+</div>
+<div class="setting-group">
+<label>Rating</label>
+<div class="star-rating interactive" id="sellerStarPicker"></div>
+<input type="hidden" id="sellerReviewRating" value="5">
+</div>
+<div class="setting-group">
+<label>Review</label>
+<textarea id="sellerReviewText" rows="4" placeholder="Share your seller experience..."></textarea>
+</div>
+<button type="button" class="btn-primary" onclick="submitSellerShopReview()">Submit</button>
+<button type="button" class="btn-secondary" onclick="closeSellerReviewModal()">Cancel</button>
+</div>
+</div>
+
+<script src="lux-storage.js"></script>
+<script src="seller-app.js"></script>
+</body>
+</html>

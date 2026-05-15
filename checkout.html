@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#081120">
+<title>Checkout | Lux Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar glass">
+<div class="logo">Lux Cart</div>
+<a href="index.html" class="btn-link">← Back to Shop</a>
+</header>
+
+<section class="checkout glass checkout-page">
+<h2>Complete Your Order</h2>
+
+<p id="emptyCartMessage" class="empty-cart-msg" style="display:none;">
+Your cart is empty. <a href="index.html">Continue shopping</a>
+</p>
+
+<h3 class="section-label">Order Items</h3>
+<div id="cartItems" class="cart-items"></div>
+
+<form id="orderForm" class="checkout-form">
+<h3 class="section-label">Delivery Details</h3>
+<input type="text" id="fullName" placeholder="Full Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<textarea id="address" placeholder="Full Address" required></textarea>
+
+<input
+list="districts"
+id="districtInput"
+placeholder="Search District (e.g. Dhaka, Jashore)"
+required
+autocomplete="off">
+<datalist id="districts"></datalist>
+
+<input type="text" id="thana" placeholder="Upazila / Thana Name" required>
+
+<div class="price-box glass">
+<p>Subtotal: <span id="cartSubtotal">0</span> TK</p>
+<p>Delivery: <span id="deliveryCharge">150</span> TK</p>
+<h2>Total: <span id="totalPrice">0</span> TK</h2>
+</div>
+
+<button type="submit" class="btn-primary">Place Order</button>
+</form>
+</section>
+
+<script src="lux-storage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

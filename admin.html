@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lux Cart Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="modal active" id="loginModal">
+<div class="settings-box glass">
+<h2>Administrator Login</h2>
+<input type="password" id="adminPassword" placeholder="Password">
+<button type="button" class="btn-primary" onclick="loginAdmin()">Login</button>
+</div>
+</div>
+
+<section class="checkout glass admin-panel" id="adminDashboard" style="display:none;">
+
+<header class="admin-page-header">
+<h2>Admin Dashboard</h2>
+<a href="index.html" class="btn-link">← Back to Shop</a>
+</header>
+
+<div class="admin-block glass">
+<h3>Security Settings</h3>
+<p class="muted">Change the admin password (stored in local storage).</p>
+<input type="password" id="currentPassword" placeholder="Current password">
+<input type="password" id="newPassword" placeholder="New password">
+<input type="password" id="confirmPassword" placeholder="Confirm new password">
+<button type="button" class="btn-primary" onclick="changePassword()">Update Password</button>
+</div>
+
+<div class="admin-block glass">
+<h3>Category Manager</h3>
+<p class="muted">Add, view, and delete shop categories. Product uploads use this list.</p>
+<div class="inline-form">
+<input type="text" id="newCategory" placeholder="e.g. Electronics, Cloth, Gadgets">
+<button type="button" class="btn-primary" onclick="addCategory()">Add Category</button>
+</div>
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead>
+<tr>
+<th>Category</th>
+<th>Products</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="categoryManagerBody"></tbody>
+</table>
+</div>
+<div id="categoryList" class="tag-list"></div>
+</div>
+
+<div class="admin-block glass">
+<h3>Global Discount</h3>
+<p class="muted">Applies to all products (combined with product discounts, max 99%).</p>
+<input type="number" id="globalDiscount" min="0" max="99" placeholder="Global discount %">
+<button type="button" class="btn-primary" onclick="saveGlobalDiscount()">Save Global Discount</button>
+</div>
+
+<div class="admin-block glass">
+<h3>Add Product</h3>
+<p class="muted">Category is required — pick from Category Manager list.</p>
+<input type="text" id="pName" placeholder="Product name">
+<input type="number" id="pPrice" placeholder="Price (TK)">
+<input type="text" id="pImage" placeholder="Primary image URL">
+<textarea id="pImages" rows="3" placeholder="Extra image URLs (up to 5 total, one per line)"></textarea>
+<textarea id="pDescription" rows="4" placeholder="Detailed product description"></textarea>
+<select id="pCategory" required></select>
+<button type="button" class="btn-primary" onclick="addProduct()">Add Product</button>
+<div id="adminProducts"></div>
+</div>
+
+<div class="admin-block glass">
+<h3>Orders</h3>
+<div id="ordersTable"></div>
+</div>
+
+<div class="admin-block glass">
+<h3>Reviews</h3>
+<div id="reviewsTable"></div>
+</div>
+
+</section>
+
+<script src="lux-storage.js"></script>
+<script src="admin-app.js"></script>
+</body>
+</html>
